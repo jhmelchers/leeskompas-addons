@@ -4,7 +4,7 @@ name: Leeskompas
 description: Persoonlijk leesdashboard
 slug: leeskompas
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.1"
+version: "0.1.2"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -16,7 +16,8 @@ backup: cold       # Home Assistant zet de app even stil tijdens een back-up, zo
 environment:
   OMGEVING: productie    # vast per app, niet instelbaar
 # De bibliotheekmap van Calibre-Web, alleen-lezen gekoppeld (ADR-002): Leeskompas kan er technisch niet in schrijven.
-# De plek is nog niet vastgesteld (architectuur R1); `share` en `media` zijn beide alleen-lezen. Vanaf US-001 vastleggen.
+# Standaardplek: /media/CalibreDatabase (Joop, 2026-12-06); de optie `bibliotheek_map` kan ander pad kiezen binnen `share` of `media`.
+# Bij Calibre-Web `app.db` voor "gelezen": die map moet Joop zelf alleen-lezen koppelen (ADR-002, keuze 1a) en dat staat hier niet aan.
 map:
   - type: share
     read_only: true
@@ -26,7 +27,13 @@ options:
   access_team_domein: ""
   access_aud: ""
   access_email: ""
+  bibliotheek_map: /media/CalibreDatabase
 schema:
   access_team_domein: password
   access_aud: password
   access_email: password
+  bibliotheek_map: str
+  # "Gelezen" (US-001): kies een van de twee, of geen (dan is gelezen onbekend). De kolom gaat voor.
+  gelezen_kolom: int(0,)?          # nummer N van de gekoppelde Calibre-kolom (custom_column_N)
+  calibre_web_app_db: str?         # pad naar app.db van Calibre-Web (alleen tabel book_read_link, alleen-lezen)
+  calibre_web_gebruiker: int(1,)?  # id van Joops gebruiker in Calibre-Web
