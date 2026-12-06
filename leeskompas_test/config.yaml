@@ -1,0 +1,32 @@
+# Het versienummer hieronder is een plaatshouder: release.yml zet de echte versie alleen in de gepubliceerde kopie
+# (openbare repo leeskompas-addons). Niet met de hand wijzigen (ADR-006).
+name: Leeskompas (test)
+description: Persoonlijk leesdashboard, testomgeving
+slug: leeskompas_test
+url: https://github.com/jhmelchers/leeskompas-addons
+version: "0.1.1"
+image: ghcr.io/jhmelchers/leeskompas
+arch: [aarch64]
+startup: application
+boot: auto
+init: false
+watchdog: http://[HOST]:[PORT:8080]/healthz
+ports: {}          # geen hostpoort; alleen bereikbaar via de Cloudflare-tunnel in het interne netwerk van de apps
+backup: cold       # Home Assistant zet de app even stil tijdens een back-up, zodat het SQLite-bestand heel blijft (ADR-004)
+environment:
+  OMGEVING: test    # vast per app, niet instelbaar
+# De bibliotheekmap van Calibre-Web, alleen-lezen gekoppeld (ADR-002): Leeskompas kan er technisch niet in schrijven.
+# De plek is nog niet vastgesteld (architectuur R1); `share` en `media` zijn beide alleen-lezen. Vanaf US-001 vastleggen.
+map:
+  - type: share
+    read_only: true
+  - type: media
+    read_only: true
+options:
+  access_team_domein: ""
+  access_aud: ""
+  access_email: ""
+schema:
+  access_team_domein: password
+  access_aud: password
+  access_email: password

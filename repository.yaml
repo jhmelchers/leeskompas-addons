@@ -1,0 +1,4 @@
+# Wordt door release.yml gepubliceerd naar de openbare app-repository (ADR-006). Geen persoonsgegevens, geen e-mailadressen.
+name: Leeskompas apps
+url: https://github.com/jhmelchers/leeskompas-addons
+maintainer: jhmelchers
