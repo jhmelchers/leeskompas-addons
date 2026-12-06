@@ -4,7 +4,7 @@ name: Leeskompas (test)
 description: Persoonlijk leesdashboard, testomgeving
 slug: leeskompas_test
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.2"
+version: "0.1.3"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -17,11 +17,14 @@ environment:
   OMGEVING: test    # vast per app, niet instelbaar
 # De bibliotheekmap van Calibre-Web, alleen-lezen gekoppeld (ADR-002): Leeskompas kan er technisch niet in schrijven.
 # Standaardplek: /media/CalibreDatabase (Joop, 2026-12-06); de optie `bibliotheek_map` kan ander pad kiezen binnen `share` of `media`.
-# Bij Calibre-Web `app.db` voor "gelezen": die map moet Joop zelf alleen-lezen koppelen (ADR-002, keuze 1a) en dat staat hier niet aan.
+# "Gelezen" staat bij Joop in `app.db` van Calibre-Web (geen Calibre-kolom gekoppeld): daarom de instellingenmappen van de
+# apps alleen-lezen (ADR-002, keuze 1a; Joops akkoord B-007). Leeskompas opent daaruit alleen tabel `book_read_link`.
 map:
   - type: share
     read_only: true
   - type: media
+    read_only: true
+  - type: all_app_configs
     read_only: true
 options:
   access_team_domein: ""
