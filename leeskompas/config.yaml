@@ -4,7 +4,7 @@ name: Leeskompas
 description: Persoonlijk leesdashboard
 slug: leeskompas
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.5"
+version: "0.1.6"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -13,6 +13,9 @@ init: false
 watchdog: http://[HOST]:[PORT:8080]/healthz
 ports: {}          # geen hostpoort; alleen bereikbaar via de Cloudflare-tunnel in het interne netwerk van de apps
 backup: cold       # Home Assistant zet de app even stil tijdens een back-up, zodat het SQLite-bestand heel blijft (ADR-004)
+backup_exclude:    # herbouwbare verkleinde omslagen in /data/omslagen (ADR-009); patroon met glob, zie docs/tests/US-002.md
+  - omslagen
+  - omslagen/*
 environment:
   OMGEVING: productie    # vast per app, niet instelbaar
 # De bibliotheekmap van Calibre-Web, alleen-lezen gekoppeld (ADR-002): Leeskompas kan er technisch niet in schrijven.
