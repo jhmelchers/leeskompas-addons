@@ -4,7 +4,7 @@ name: Leeskompas
 description: Persoonlijk leesdashboard
 slug: leeskompas
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.7"
+version: "0.1.8"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -31,11 +31,13 @@ options:
   access_aud: ""
   access_email: ""
   bibliotheek_map: /media/CalibreDatabase
+  boeken_map: /media/Books
 schema:
   access_team_domein: password
   access_aud: password
   access_email: password
   bibliotheek_map: str
+  boeken_map: str?     # map met de boekmappen en omslagen; leeg = dezelfde als bibliotheek_map
   # "Gelezen" (US-001): kies een van de twee, of geen (dan is gelezen onbekend). De kolom gaat voor.
   gelezen_kolom: int(0,)?          # nummer N van de gekoppelde Calibre-kolom (custom_column_N)
   calibre_web_app_db: str?         # pad naar app.db van Calibre-Web (alleen tabel book_read_link, alleen-lezen)
