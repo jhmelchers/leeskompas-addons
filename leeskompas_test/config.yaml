@@ -4,7 +4,7 @@ name: Leeskompas (test)
 description: Persoonlijk leesdashboard, testomgeving
 slug: leeskompas_test
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.10"
+version: "0.1.11"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
