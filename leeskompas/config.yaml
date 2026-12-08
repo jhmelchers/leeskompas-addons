@@ -4,7 +4,7 @@ name: Leeskompas
 description: Persoonlijk leesdashboard
 slug: leeskompas
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.17"
+version: "0.1.19"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
