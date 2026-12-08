@@ -4,7 +4,7 @@ name: Leeskompas (test)
 description: Persoonlijk leesdashboard, testomgeving
 slug: leeskompas_test
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.15"
+version: "0.1.16"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -45,3 +45,4 @@ schema:
   gelezen_kolom: int(0,)?          # nummer N van de gekoppelde Calibre-kolom (custom_column_N)
   calibre_web_app_db: str?         # pad naar app.db van Calibre-Web (alleen tabel book_read_link, alleen-lezen)
   calibre_web_gebruiker: int(1,)?  # id van Joops gebruiker in Calibre-Web
+  calibre_web_adres: str?          # webadres van Calibre-Web (http of https) voor de link op de titel van een boek (US-056); leeg = geen link
