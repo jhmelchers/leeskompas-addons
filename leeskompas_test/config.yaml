@@ -4,7 +4,7 @@ name: Leeskompas (test)
 description: Persoonlijk leesdashboard, testomgeving
 slug: leeskompas_test
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.22"
+version: "0.1.26"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -39,7 +39,10 @@ options:
   boeken_map: /media/Books
   # Auteursinformatie uit openbare bronnen (US-005, ADR-011): Wikipedia, Wikidata, Wikimedia Commons en Open Library. Geen sleutel, geen kosten.
   bronnen_aan: true
-  bron_contact: https://github.com/jhmelchers/leeskompas-addons   # webadres in de User-Agent naar de bronnen; geen e-mailadres (besluit van Joop, 2026-12-08)
+  bron_contact: https://github.com/jhmelchers/leeskompas-addons   # webadres of e-mailadres in de User-Agent naar de bronnen; een e-mailadres vul je hier zelf in (B-025), nooit in de repo
+  # Plafond aan verzoeken per uur per bron, nachtronde en knop samen (US-061, B-025). Verhogen of verlagen kan zonder nieuwe versie.
+  wikimedia_per_uur: 100   # Wikidata, Wikipedia en Commons samen
+  openlibrary_per_uur: 60   # Open Library en archive.org samen
   foto_openlibrary: true   # ook foto's uit Open Library tonen als er geen foto uit de fotobank is (afwijking in ADR-011; zet uit om ze weg te halen)
 schema:
   access_team_domein: password
@@ -53,5 +56,7 @@ schema:
   calibre_web_gebruiker: int(1,)?  # id van Joops gebruiker in Calibre-Web
   calibre_web_adres: str?          # webadres van Calibre-Web (http of https) voor de link op de titel van een boek (US-056); leeg = geen link
   bronnen_aan: bool          # auteursinformatie ophalen uit openbare bronnen; uit = er gaat niets naar buiten
-  bron_contact: str?         # https-adres voor de User-Agent (geen e-mailadres); leeg = er gaat niets naar buiten
+  bron_contact: str?         # https-adres of e-mailadres voor de User-Agent; leeg of ongeldig = er gaat niets naar buiten
+  wikimedia_per_uur: int(1,5000)?     # hoogstens zoveel verzoeken per uur aan Wikimedia (leeg: 100)
+  openlibrary_per_uur: int(1,5000)?   # hoogstens zoveel verzoeken per uur aan Open Library en archive.org (leeg: 60)
   foto_openlibrary: bool     # foto's uit Open Library (maker onbekend) tonen; uit = ze worden bij de volgende ronde verwijderd
