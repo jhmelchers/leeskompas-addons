@@ -4,7 +4,7 @@ name: Leeskompas (test)
 description: Persoonlijk leesdashboard, testomgeving
 slug: leeskompas_test
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.21"
+version: "0.1.22"
 image: ghcr.io/jhmelchers/leeskompas
 arch: [aarch64]
 startup: application
@@ -16,6 +16,8 @@ backup: cold       # Home Assistant zet de app even stil tijdens een back-up, zo
 backup_exclude:    # herbouwbare verkleinde omslagen in /data/omslagen (ADR-009); patroon met glob, zie docs/tests/US-002.md
   - omslagen
   - omslagen/*
+  - auteursfotos    # herbouwbare auteursfoto's in /data/auteursfotos (US-005, ADR-011); komen terug bij de volgende ronde
+  - auteursfotos/*
 environment:
   OMGEVING: test    # vast per app, niet instelbaar
 # De bibliotheekmap van Calibre-Web, alleen-lezen gekoppeld (ADR-002): Leeskompas kan er technisch niet in schrijven.
@@ -35,6 +37,10 @@ options:
   access_email: ""
   bibliotheek_map: /media/CalibreDatabase
   boeken_map: /media/Books
+  # Auteursinformatie uit openbare bronnen (US-005, ADR-011): Wikipedia, Wikidata, Wikimedia Commons en Open Library. Geen sleutel, geen kosten.
+  bronnen_aan: true
+  bron_contact: https://github.com/jhmelchers/leeskompas-addons   # webadres in de User-Agent naar de bronnen; geen e-mailadres (besluit van Joop, 2026-12-08)
+  foto_openlibrary: true   # ook foto's uit Open Library tonen als er geen foto uit de fotobank is (afwijking in ADR-011; zet uit om ze weg te halen)
 schema:
   access_team_domein: password
   access_aud: password
@@ -46,3 +52,6 @@ schema:
   calibre_web_app_db: str?         # pad naar app.db van Calibre-Web (alleen tabel book_read_link, alleen-lezen)
   calibre_web_gebruiker: int(1,)?  # id van Joops gebruiker in Calibre-Web
   calibre_web_adres: str?          # webadres van Calibre-Web (http of https) voor de link op de titel van een boek (US-056); leeg = geen link
+  bronnen_aan: bool          # auteursinformatie ophalen uit openbare bronnen; uit = er gaat niets naar buiten
+  bron_contact: str?         # https-adres voor de User-Agent (geen e-mailadres); leeg = er gaat niets naar buiten
+  foto_openlibrary: bool     # foto's uit Open Library (maker onbekend) tonen; uit = ze worden bij de volgende ronde verwijderd
