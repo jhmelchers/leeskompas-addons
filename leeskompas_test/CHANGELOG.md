@@ -1,0 +1,16 @@
+# Wijzigingen
+
+Korte lijst van wat er nieuw is in Leeskompas, het nieuwste bovenaan.
+
+## Nieuw
+
+- Auteurs: op de achterkant van de kaart (knop rechtsboven) zie je per auteur of er gegevens zijn gevonden, en een log van de verzoeken per site met de foutmelding als iets mislukt.
+
+- Auteurs: knop "Auteurs bijwerken" haalt in één keer meer auteurs op (foto, korte beschrijving); wordt een bron even te druk, dan gaat Leeskompas later vanzelf verder.
+- Boek: tik op het omslag om de achterkant (gegevens) te zien; terug met Esc of een tik op de kaart.
+- Auteurs: de gegevens van auteurs komen uit Wikipedia, Wikidata, Wikimedia Commons en Open Library, met bron erbij.
+- Instellingen: nieuwe opties voor het ophalen van auteursinformatie (`bronnen_aan`, `foto_openlibrary`, `wikimedia_per_uur`, `openlibrary_per_uur`).
+
+## Eerder
+
+- Bibliotheek, boeken, auteurs, genres en thema's, nieuws en voorstellen uit je Calibre-bibliotheek.
