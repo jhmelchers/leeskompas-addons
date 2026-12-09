@@ -4,6 +4,7 @@ Korte lijst van wat er nieuw is in Leeskompas, het nieuwste bovenaan.
 
 ## Nieuw
 
+- Auteurs: een foto die Leeskompas zelf afwijst (bijvoorbeeld te klein) staat in het log als "Mislukt: Foto afgewezen: te klein" in plaats van "Gelukt"; Per auteur heeft de filters "Auteurs zonder foto" en "Auteurs zonder beschrijving".
 - Auteurs: op de achterkant van de kaart (knop rechtsboven) zie je per auteur of er gegevens zijn gevonden, en een log van de verzoeken per site met de foutmelding als iets mislukt.
 
 - Auteurs: knop "Auteurs bijwerken" haalt in één keer meer auteurs op (foto, korte beschrijving); wordt een bron even te druk, dan gaat Leeskompas later vanzelf verder.
