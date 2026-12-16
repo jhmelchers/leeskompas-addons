@@ -4,7 +4,7 @@ name: Leeskompas
 description: Persoonlijk leesdashboard
 slug: leeskompas
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.39"
+version: "0.1.43"
 image: ghcr.io/jhmelchers-dev/leeskompas
 arch: [aarch64]
 startup: application
@@ -32,6 +32,9 @@ options:
   access_team_domein: ""
   access_aud: ""
   access_email: ""
+  mcp_aud_lezen: ""        # LK-001: audience van de Access-applicatie voor AI-clients die alleen lezen (leeg = uit)
+  mcp_prive: false         # AI-clients zien ook locatie, notitie en uitleenstatus van je exemplaren (standaard niet; alleen aanzetten als je dat zelf wilt)
+  mcp_aud_schrijven: ""    # idem voor AI-clients die voorstellen mogen indienen (scanner); een eigen audience, nooit dezelfde als de rest
   bibliotheek_map: /media/CalibreDatabase
   boeken_map: /media/Books
   # Auteursinformatie uit openbare bronnen (US-005, ADR-011): Wikipedia, Wikidata, Wikimedia Commons en Open Library. Geen sleutel, geen kosten.
@@ -45,6 +48,9 @@ schema:
   access_team_domein: password
   access_aud: password
   access_email: password
+  mcp_aud_lezen: password?
+  mcp_aud_schrijven: password?
+  mcp_prive: bool?
   bibliotheek_map: str
   boeken_map: str?     # map met de boekmappen en omslagen; leeg = dezelfde als bibliotheek_map
   # "Gelezen" (US-001): kies een van de twee, of geen (dan is gelezen onbekend). De kolom gaat voor.

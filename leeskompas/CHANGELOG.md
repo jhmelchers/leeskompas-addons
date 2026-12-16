@@ -4,6 +4,11 @@ Korte lijst van wat er nieuw is in Leeskompas, het nieuwste bovenaan.
 
 ## Nieuw
 
+- Scanner: op Start staat een knop als er voorstellen wachten (van een scan of AI-hulp); op het scherm Scanner kies je per voorstel Toevoegen of Afwijzen. Heb je het boek al, dan vraagt Leeskompas eerst of het nog een exemplaar is.
+- AI-assistenten zien standaard niet waar je boeken staan, je notities of wie iets van je geleend heeft. Wil je dat wel, zet dan de optie `mcp_prive` aan.
+- Voor AI-assistenten (ChatGPT, Claude): een MCP-ingang om je collectie te lezen en een aparte ingang om boeken voor te stellen (scanner). Niets komt in je collectie zonder bevestiging, en je leesgegevens delen we niet. Staat uit tot je in de opties van de app een audience invult.
+- Auteur: een onderdeel Collectie met wat Leeskompas van de auteur weet (gegevens met herkomst), een carrousel per reeks met wat je bezit en wat nog uitkomt, losse boeken, en verfilmingen met waar je ze kunt zien per land.
+- Boek: een onderdeel Collectie met wat je van het boek hebt (fysiek, digitaal, audio, met de plek) en gegevens uit Auteur Radar met de herkomst erbij (bron, laatst gecontroleerd, zekerheid). Een badge staat er alleen bij twijfel, tegenstrijdige bronnen of verouderde gegevens.
 - Auteurs: knop "Alles opnieuw ophalen" (onder de aantallen) laat alle auteurs weer aan de beurt komen, zonder iets te wissen; daarna haalt "Auteurs bijwerken" ze in porties op. In het log staat één regel dat dit gebeurde.
 - Hele breedte: op een ultrabrede monitor (2560 of 3440 px) vult Leeskompas het hele venster, zonder lege randen; de rasters krijgen er kolommen bij en lopende tekst blijft goed leesbaar.
 - Auteurs: een foto die Leeskompas zelf afwijst (bijvoorbeeld te klein) staat in het log als "Mislukt: Foto afgewezen: te klein" in plaats van "Gelukt"; Per auteur heeft de filters "Auteurs zonder foto" en "Auteurs zonder beschrijving".
