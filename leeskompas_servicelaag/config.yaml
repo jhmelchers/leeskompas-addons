@@ -4,7 +4,7 @@ name: Leeskompas servicelaag (in aanbouw)
 description: Nieuwe Leeskompas in aanbouw, naast de huidige app. Leest pas uit Calibre als je een map invult.
 slug: leeskompas_servicelaag
 url: https://github.com/jhmelchers/leeskompas-addons
-version: "0.1.24"
+version: "0.1.25"
 image: ghcr.io/jhmelchers-dev/leeskompas-servicelaag
 arch: [aarch64]
 stage: experimental
@@ -36,6 +36,7 @@ options:
   beheerder_naam: ""       # maakt alleen bij een lege installatie de beheerder aan
   beheerder_login: ""      # het e-mailadres waarmee de beheerder zich aanmeldt; ook nodig voor het inlezen van leesgegevens
   bibliotheek_map: ""      # map met metadata.db binnen /media of /share; leeg = er wordt niets ingelezen
+  boeken_map: ""           # map met de mappen per boek en hun omslag, ook binnen /media of /share; leeg = dezelfde als bibliotheek_map
 schema:
   ingang: bool
   access_team_domein: password
@@ -44,5 +45,6 @@ schema:
   beheerder_naam: str
   beheerder_login: password
   bibliotheek_map: str
+  boeken_map: str?
   calibre_web_gebruiker: int(1,)?   # nummer van je gebruiker in Calibre-Web; leeg = geen gelezen boeken en waarderingen. Ze gaan naar
                                     # beheerder_login. Let op: een verkeerd nummer geeft de gelezen boeken van een ander
