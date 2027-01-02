@@ -1,0 +1,48 @@
+# Het versienummer hieronder is een plaatshouder: servicelaag-release.yml zet de echte versie alleen in de gepubliceerde kopie
+# (openbare repo leeskompas-addons). Niet met de hand wijzigen (ADR-006, US-069).
+name: Leeskompas servicelaag (in aanbouw)
+description: Nieuwe Leeskompas in aanbouw, naast de huidige app. Leest pas uit Calibre als je een map invult.
+slug: leeskompas_servicelaag
+url: https://github.com/jhmelchers/leeskompas-addons
+version: "0.1.24"
+image: ghcr.io/jhmelchers-dev/leeskompas-servicelaag
+arch: [aarch64]
+stage: experimental
+startup: application
+boot: auto
+init: false
+watchdog: http://[HOST]:[PORT:8080]/healthz
+ports: {}          # geen hostpoort en geen route in de tunnel: van buiten niet bereikbaar
+backup: cold       # de app staat even stil tijdens een back-up, zodat het SQLite-bestand heel blijft (ADR-004)
+backup_exclude:    # merkteken om een teruggezette back-up te herkennen (servicelaag-ingang.md §2); hoort nooit in de back-up
+  - buiten-backup
+  - buiten-backup/*
+  - bronkopie      # tijdelijke kopie van de Calibre-database, na elke ronde weg
+  - bronkopie/*
+# Alleen-lezen: Leeskompas kan er technisch niet in schrijven (ADR-002, ADR-016). Zonder ingevulde map leest de app er niets uit.
+# Uit de instellingen van andere apps opent Leeskompas alleen de tabel met gelezen boeken van Calibre-Web (B-007).
+map:
+  - type: share
+    read_only: true
+  - type: media
+    read_only: true
+  - type: all_app_configs
+    read_only: true
+options:
+  ingang: false    # de ingang voor andere apps op poort 8081, alleen binnen Home Assistant; uit = de poort luistert niet
+  access_team_domein: ""   # Cloudflare Access; leeg = er is geen webapp
+  access_aud: ""
+  schermen_aud: ""          # kenmerk van de Access-toepassing van de schermen-app; leeg = poort 8082 luistert niet. Ook alleen binnen Home Assistant
+  beheerder_naam: ""       # maakt alleen bij een lege installatie de beheerder aan
+  beheerder_login: ""      # het e-mailadres waarmee de beheerder zich aanmeldt; ook nodig voor het inlezen van leesgegevens
+  bibliotheek_map: ""      # map met metadata.db binnen /media of /share; leeg = er wordt niets ingelezen
+schema:
+  ingang: bool
+  access_team_domein: password
+  access_aud: password
+  schermen_aud: password
+  beheerder_naam: str
+  beheerder_login: password
+  bibliotheek_map: str
+  calibre_web_gebruiker: int(1,)?   # nummer van je gebruiker in Calibre-Web; leeg = geen gelezen boeken en waarderingen. Ze gaan naar
+                                    # beheerder_login. Let op: een verkeerd nummer geeft de gelezen boeken van een ander
