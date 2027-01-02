@@ -1,0 +1,20 @@
+# Het versienummer hieronder is een plaatshouder: schermen-release.yml zet de echte versie alleen in de gepubliceerde kopie
+# (openbare repo leeskompas-addons). Niet met de hand wijzigen (ADR-006, US-098).
+name: Leeskompas schermen (in aanbouw)
+description: De nieuwe schermen van Leeskompas. Werkt samen met de app Leeskompas servicelaag en bewaart zelf niets.
+slug: leeskompas_schermen
+url: https://github.com/jhmelchers/leeskompas-addons
+version: "0.1.5"
+image: ghcr.io/jhmelchers-dev/leeskompas-schermen
+arch: [aarch64]
+stage: experimental
+startup: application
+boot: auto
+init: false
+watchdog: http://[HOST]:[PORT:8080]/healthz
+ports: {}          # geen hostpoort: van buiten alleen via de tunnel, achter Cloudflare Access
+# Geen `map`: de schermen kunnen niet bij de bibliotheek of bij andere apps.
+options:
+  servicelaag: ""   # leeg = de app Leeskompas servicelaag uit dezelfde winkel; anders bijvoorbeeld http://naam:8082
+schema:
+  servicelaag: str
